@@ -3,7 +3,7 @@
 import type { ReactNode } from "react"
 import { useAuth, type Permission } from "@/lib/auth"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { ShieldX } from "lucide-react"
+import { ShieldX, Info } from "lucide-react"
 
 interface ProtectedRouteProps {
   children: ReactNode
@@ -17,10 +17,19 @@ export function ProtectedRoute({ children, requiredPermission, fallback }: Prote
   if (!isAuthenticated) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Alert className="max-w-md">
-          <ShieldX className="h-4 w-4" />
-          <AlertDescription>Debe iniciar sesión para acceder a esta página.</AlertDescription>
-        </Alert>
+        <div className="space-y-4">
+          <Alert className="max-w-md">
+            <ShieldX className="h-4 w-4" />
+            <AlertDescription>Debe iniciar sesión para acceder a esta página.</AlertDescription>
+          </Alert>
+
+          <Alert className="max-w-md">
+            <Info className="h-4 w-4" />
+            <AlertDescription>
+              Si continúa teniendo problemas, contacte al administrador del sistema.
+            </AlertDescription>
+          </Alert>
+        </div>
       </div>
     )
   }
